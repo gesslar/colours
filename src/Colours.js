@@ -4,9 +4,6 @@
  *
  * Supports 256-color palette, granular styles, aliases, and clean syntax for
  * terminal output.
- *
- * @author gesslar
- * @version 0.0.1
  */
 
 /** Regex pattern for numbered color codes like {F045} or {B196} */
