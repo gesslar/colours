@@ -13,7 +13,7 @@ const numbered = /\{(?<kind>[FB])?(?<number>\d{1,3})\}/g
 const reset = /\{\/\}/g
 
 /** Regex pattern for alias codes like {red} or {green} */
-const aliases = /\{(?<alias>.+?)\}/g
+const aliases = /\{(?<alias>[^{}]+)\}/g
 
 /** Regex pattern for style codes like {<BU} (open) or {BU>} (close) */
 const styles = /\{<(?<open>[BRDFIORSU]+)\}|\{(?<close>[BRDFIORSU]+)>}/g

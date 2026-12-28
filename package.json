@@ -49,8 +49,8 @@
     "clean": "rm -rfv ./dist",
     "build": "mkdir -pv ./dist && npm pack --pack-destination ./dist/",
     "update": "npx -y npm-check-updates -u && npm install",
+    "check": "npx -y npm-check-updates",
     "submit": "npm publish --access public --//registry.npmjs.org/:_authToken=\"${NPM_ACCESS_TOKEN}\"",
-    "pr": "gt submit -p --ai",
     "patch": "npm version patch",
     "minor": "npm version minor",
     "major": "npm version major",
@@ -61,7 +61,9 @@
     "eslint": "^10.17.0",
     "typescript": "^7.1.2"
   },
-  "allowScripts": {
-    "@gesslar/toolkit@5.9.1": true
+  "overrides": {
+    "eslint-plugin-jsdoc": {
+      "typescript": "^6.0.3"
+    }
   }
 }

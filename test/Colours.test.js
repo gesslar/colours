@@ -188,6 +188,46 @@ describe("Colours", () => {
 			c.alias.del("color1")
 			c.alias.del("color2")
 		})
+
+		it("converts only the innermost alias in nested braces", () => {
+			c.alias.set("red", "{F196}")
+			assert.equal(c`{{red}}`, "{\x1b[38;5;196m}")
+			assert.equal(c`{x {red} y}`, "{x \x1b[38;5;196m y}")
+			c.alias.del("red")
+		})
+
+		it("converts an alias that follows empty braces", () => {
+			c.alias.set("red", "{F196}")
+			assert.equal(c`{}{red}`, "{}\x1b[38;5;196m")
+			assert.equal(c`{} {red}`, "{} \x1b[38;5;196m")
+			c.alias.del("red")
+		})
+
+		it("converts an alias that follows a stray opening brace", () => {
+			c.alias.set("red", "{F196}")
+			assert.equal(c`{ {red}`, "{ \x1b[38;5;196m")
+			c.alias.del("red")
+		})
+
+		it("leaves unmatched braces unchanged", () => {
+			c.alias.set("red", "{F196}")
+			assert.equal(c`{red`, "{red")
+			assert.equal(c`red}`, "red}")
+			assert.equal(c`{}}`, "{}}")
+			c.alias.del("red")
+		})
+
+		it("leaves an alias name split across lines unchanged", () => {
+			c.alias.set("red", "{F196}")
+			assert.equal(c`{re\nd}`, "{re\nd}")
+			c.alias.del("red")
+		})
+
+		it("converts an alias after an opening brace on an earlier line", () => {
+			c.alias.set("red", "{F196}")
+			assert.equal(c`{a\n{red}`, "{a\n\x1b[38;5;196m")
+			c.alias.del("red")
+		})
 	})
 
 	describe("complex combinations", () => {
